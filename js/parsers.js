@@ -22,7 +22,7 @@ export async function parsePdf(file, targetArray, fundType, budgetYear) {
         reader.onload = async (event) => {
             try {
                 const pdfData = new Uint8Array(event.target.result);
-                const pdf = await pdfjsLib.getDocument({ data: pdfData }).promise;
+                const pdf = await pdfjsLib.getDocument({ data: pdfData, isEvalSupported: false }).promise;
                 const warnings = [];
                 const emptyPages = [];
                 const twoColumnPages = [];
